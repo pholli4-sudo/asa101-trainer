@@ -69,6 +69,23 @@ h2,h3,h4{margin:0 0 8px}
 .badge-i{font-size:26px} .badge-n{font-size:10px;color:var(--muted);line-height:1.2}
 .exam-facts ul{margin:0;padding-left:18px} .exam-facts li{font-size:14px;margin-bottom:4px}
 
+/* homework tracker */
+.hw-prog{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.hw-prog .bar{flex:1;margin:0} .hw-prog-n{font-weight:700;color:var(--navy);font-size:13px;min-width:38px;text-align:right}
+.hw-sess{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.hw-head{width:100%;display:flex;align-items:center;gap:8px;background:var(--paper);border:0;padding:11px 12px;cursor:pointer;text-align:left}
+.hw-icon{font-size:18px}
+.hw-title{flex:1;font-size:14px;font-weight:700;color:var(--navy)}
+.hw-badge{font-size:11px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 8px}
+.hw-badge.full{color:#fff;background:var(--green);border-color:var(--green)}
+.hw-sess.open .mod-caret{transform:rotate(180deg)}
+.hw-body{display:none;padding:6px 12px 12px}
+.hw-sess.open .hw-body{display:block}
+.hw-read{font-size:12px;color:var(--sea);font-style:italic;margin:4px 0 10px}
+.hw-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;cursor:pointer;border-top:1px solid var(--line)}
+.hw-item input{width:20px;height:20px;margin-top:1px;accent-color:var(--green);flex-shrink:0}
+.hw-item.on span{color:var(--muted);text-decoration:line-through}
+
 /* learn modules */
 .module .mod-head{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .mod-icon{font-size:26px}
@@ -432,6 +449,59 @@ const STUDY = [
   }
 ];
 
+/* ---------- PRE-COURSE HOMEWORK ----------
+   Organized by the official ASA 101 Knowledge standard (what you're told to
+   review in Sailing Made Easy before Day 1). Tick items off as you study. */
+const HOMEWORK = [
+  { icon:"⚓", title:"1 · Boat Parts & Terminology", read:"Sailing Made Easy — the boat & rigging spreads (front of the book)", items:[
+    "Hull & deck parts: hull, deck, transom, keel, cockpit, cabin, rudder, helm/tiller",
+    "Spars & standing rigging: mast, boom, gooseneck, shrouds, spreaders, fore/backstay, chainplate",
+    "Deck hardware: winch, cleat, block, fairlead, stanchion, lifeline, pulpit, fender, docklines",
+    "Sails & sail parts: mainsail, jib/genoa, head, tack, clew, foot, luff, leech, batten, telltale",
+    "Sail controls (running rigging): halyard, mainsheet, jibsheet, outhaul, vang, traveler, topping lift, furler",
+    "Direction & motion terms: port/starboard, fwd/aft, windward/leeward, draft, freeboard, heel, weather helm"
+  ]},
+  { icon:"🧭", title:"2 · Points of Sail & Maneuvers", read:"Sailing Made Easy — points of sail chapter", items:[
+    "The no-sail zone, head-to-wind, in irons, luffing",
+    "Close-hauled, close reach, beam reach, broad reach, run",
+    "Port tack vs starboard tack; sailing by the lee",
+    "Tacking vs jibing — which one turns the bow vs the stern through the wind",
+    "Definitions of stand-on and give-way"
+  ]},
+  { icon:"🗣️", title:"3 · Helm Commands & Crew Responses", read:"Sailing Made Easy — getting underway / crew work", items:[
+    "\"Heading up\" and \"bearing away\"",
+    "Tack: \"Ready about\" → \"Ready\" → \"Helms a-lee\"",
+    "Jibe: \"Prepare to jibe\" → \"Ready\" → \"Jibe-ho\""
+  ]},
+  { icon:"🚦", title:"4 · Navigation Rules (Right of Way)", read:"Sailing Made Easy — rules of the road; USCG Nav Rules", items:[
+    "Rule 5 — keep a proper look-out at all times",
+    "Rule 12 — sail vs sail: opposite tacks, same tack, and doubt about windward's tack",
+    "Rule 13 — the overtaking vessel keeps clear",
+    "Rule 14 — power vessels head-on both turn to starboard",
+    "Rule 15 — power crossing: give way to the boat on your starboard side",
+    "Sailing near commercial traffic + the 5-blast danger signal"
+  ]},
+  { icon:"🔴", title:"5 · Buoys & Navigation Lights", read:"Sailing Made Easy — aids to navigation & lights", items:[
+    "Lateral marks: red/green, nun/can, numbering, \"Red Right Returning\"",
+    "Preferred-channel (junction) marks; safe-water, info & regulatory marks",
+    "Nav lights on a 25-ft boat: red=port, green=starboard, white stern; steaming light under power"
+  ]},
+  { icon:"🛟", title:"6 · Safety Gear & Regulations", read:"Sailing Made Easy — safety chapter", items:[
+    "Federally required gear for a 25-ft sailboat: PFDs, fire extinguisher, sound signal, visual distress signals",
+    "Float plan: what's in it and who you leave it with",
+    "Boating accident reporting — when and to whom",
+    "Federal Blood Alcohol limit for operating a vessel (0.08%)"
+  ]},
+  { icon:"🪢", title:"7 · The 6 Knots — practice with real line", read:"Sailing Made Easy — knots; then tie each one 10× from memory", items:[
+    "Figure-8 (stopper knot)",
+    "Cleat hitch",
+    "Bowline",
+    "Square / reef knot",
+    "Clove hitch",
+    "Round turn & two half-hitches"
+  ]}
+];
+
 /* ---------- FLASHCARDS ---------- */
 const FLASHCARDS = [
   { c: "Parts", f: "Port", b: "The LEFT side of the boat when facing forward (bow). Both have 4 letters." },
@@ -603,7 +673,8 @@ const BADGES = {
   navigator:{icon:"🧭",name:"Navigator",desc:"Scored 80%+ on a quiz"},
   captain:{icon:"🎖️",name:"Ready to Sail",desc:"Passed a full mock exam (80%+)"},
   knotMaster:{icon:"🪢",name:"Knot Master",desc:"Aced every knot question"},
-  streak3:{icon:"🔥",name:"On a Streak",desc:"3-day study streak"}
+  streak3:{icon:"🔥",name:"On a Streak",desc:"3-day study streak"},
+  prepared:{icon:"🎒",name:"Homework Done",desc:"Finished all pre-course homework"}
 };
 function awardXP(n){ state.xp+=n; bumpStreak(); save(); }
 function bumpStreak(){
@@ -660,7 +731,7 @@ function renderHome(){
       <div class="stat-grid">
         <div class="stat"><div class="stat-n">🔥 ${state.streak}</div><div class="stat-l">day streak</div></div>
         <div class="stat"><div class="stat-n">${acc}%</div><div class="stat-l">quiz accuracy</div></div>
-        <div class="stat"><div class="stat-n">🏅 ${badgeCount}/8</div><div class="stat-l">badges</div></div>
+        <div class="stat"><div class="stat-n">🏅 ${badgeCount}/${Object.keys(BADGES).length}</div><div class="stat-l">badges</div></div>
         <div class="stat"><div class="stat-n">${state.bestExam}%</div><div class="stat-l">best mock exam</div></div>
       </div>
     </div>
@@ -675,6 +746,8 @@ function renderHome(){
         <li><b>On the boat.</b> Bring the cheat sheets. Practice the 6 knots with real line before lesson day.</li>
       </ol>
     </div>
+
+    ${homeworkCardHTML()}
 
     <div class="card">
       <h3>Jump in</h3>
@@ -706,6 +779,51 @@ function renderHome(){
         <li>You'll also be tested on the water + tie <b>6 knots</b></li>
       </ul>
     </div>`;
+}
+
+/* ---------- PRE-COURSE HOMEWORK (on Home tab) ---------- */
+let hwOpen=new Set();
+function hwKey(s,i){ return "s"+s+"i"+i; }
+function homeworkCardHTML(){
+  state.hw=state.hw||{};
+  let total=0, done=0;
+  HOMEWORK.forEach((s,si)=>s.items.forEach((_,ii)=>{ total++; if(state.hw[hwKey(si,ii)]) done++; }));
+  const pct=Math.round(done/total*100);
+  return `
+    <div class="card">
+      <h3>🎒 Pre-course homework <span class="muted small" style="font-weight:600">(do before Day 1)</span></h3>
+      <p class="muted small" style="margin-top:-4px">Harbor Sailboats expects the reading done before you arrive — the written test is Sunday morning. Tick these off as you study <i>Sailing Made Easy</i>.</p>
+      <div class="hw-prog"><div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div><span class="hw-prog-n">${done}/${total}</span></div>
+      ${HOMEWORK.map((s,si)=>{
+        const sd=s.items.filter((_,ii)=>state.hw[hwKey(si,ii)]).length;
+        const open=hwOpen.has(si);
+        return `<div class="hw-sess ${open?'open':''}">
+          <button class="hw-head" onclick="toggleHwSession(${si})">
+            <span class="hw-icon">${s.icon}</span>
+            <span class="hw-title">${s.title}</span>
+            <span class="hw-badge ${sd===s.items.length?'full':''}">${sd}/${s.items.length}</span>
+            <span class="mod-caret">▾</span>
+          </button>
+          <div class="hw-body">
+            <div class="hw-read">📖 ${s.read}</div>
+            ${s.items.map((it,ii)=>{const k=hwKey(si,ii);const on=!!state.hw[k];
+              return `<label class="hw-item ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="checkHw(${si},${ii})"><span>${it}</span></label>`;
+            }).join("")}
+          </div>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+function toggleHwSession(si){ if(hwOpen.has(si)) hwOpen.delete(si); else hwOpen.add(si); renderHome(); }
+function checkHw(si,ii){
+  state.hw=state.hw||{};
+  const k=hwKey(si,ii);
+  if(!state.hw[k]){ state.hw[k]=true; awardXP(5); }
+  else { delete state.hw[k]; }
+  hwOpen.add(si); save();
+  const all=HOMEWORK.every((s,a)=>s.items.every((_,b)=>state.hw[hwKey(a,b)]));
+  if(all) grant("prepared");
+  renderHome();
 }
 
 /* ---------- LEARN ---------- */
